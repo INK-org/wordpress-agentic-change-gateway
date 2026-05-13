@@ -19,6 +19,7 @@
     --amber: #f59e0b;
     --red: #ef4444;
     --blue: #3b82f6;
+    --purple: #a855f7;
     --border: #2a2a2a;
     --radius: 6px;
     --radius-lg: 12px;
@@ -52,7 +53,7 @@
     margin-bottom: 20px;
   }
   .hero h1 { font-size: clamp(26px, 5vw, 42px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; line-height: 1.2; }
-  .hero p { font-size: 16px; color: var(--text-secondary); max-width: 640px; margin: 0 auto; }
+  .hero p { font-size: 16px; color: var(--text-secondary); max-width: 680px; margin: 0 auto; }
 
   .container { max-width: 880px; margin: 0 auto; padding: 32px 16px 64px; }
 
@@ -74,7 +75,8 @@
     margin-bottom: 32px;
   }
   .verdict h3 { font-size: 18px; color: var(--green); margin-bottom: 8px; }
-  .verdict p { color: var(--text-secondary); font-size: 15px; }
+  .verdict p { color: var(--text-secondary); font-size: 15px; margin-bottom: 8px; }
+  .verdict p:last-child { margin-bottom: 0; }
   .verdict strong { color: var(--text-primary); }
 
   /* CARDS */
@@ -92,6 +94,7 @@
   .card p, .card li { font-size: 14px; color: var(--text-secondary); }
   .card ul, .card ol { padding-left: 20px; margin-top: 6px; }
   .card li { margin-bottom: 4px; }
+  .card .handle { color: var(--text-muted); font-size: 12px; }
 
   .badge {
     display: inline-block;
@@ -105,25 +108,58 @@
   .badge-good { background: rgba(59, 130, 246, 0.15); color: var(--blue); }
   .badge-caution { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
   .badge-danger { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+  .badge-info { background: rgba(168, 85, 247, 0.15); color: var(--purple); }
 
-  /* THREAD STATUS */
-  .thread-status {
+  /* THREAD METHODOLOGY */
+  .methodology {
     background: var(--bg-secondary);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--amber);
+    border-left: 3px solid var(--blue);
     border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-    padding: 16px 20px;
+    padding: 18px 22px;
     margin-bottom: 24px;
   }
-  .thread-status h3 { font-size: 15px; color: var(--amber); margin-bottom: 6px; }
-  .thread-status p { font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
-  .thread-status blockquote {
+  .methodology h3 { font-size: 15px; color: var(--blue); margin-bottom: 8px; }
+  .methodology p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 6px; }
+  .methodology blockquote {
     border-left: 2px solid var(--border);
     padding-left: 14px;
     margin: 10px 0;
     color: var(--text-secondary);
     font-style: italic;
     font-size: 14px;
+  }
+  .methodology .meta-row {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  /* SIGNAL GRID */
+  .signal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .signal-card { position: relative; }
+  .signal-card .count {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+  .signal-card .count-label {
+    position: absolute;
+    top: 44px;
+    right: 16px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
   }
 
   /* COMPARISON GRID */
@@ -221,6 +257,16 @@
   th { font-weight: 600; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
   td { color: var(--text-secondary); }
 
+  /* NAMED EXAMPLES */
+  .example {
+    border-left: 2px solid var(--border);
+    padding: 4px 0 4px 14px;
+    margin-bottom: 14px;
+  }
+  .example .who { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .example .who .handle { font-weight: 400; color: var(--text-muted); margin-left: 6px; font-size: 12px; }
+  .example p { font-size: 13.5px; color: var(--text-secondary); margin-top: 2px; }
+
   footer {
     text-align: center;
     font-size: 12px;
@@ -233,7 +279,7 @@
     body { background: white; color: #000; }
     .hero { background: none; color: #000; border-bottom: 2px solid #000; }
     .hero p, .card p, .card li, td, .checklist li { color: #333; }
-    .card, .verdict, .thread-status, .arch-step { background: white; border-color: #ccc; }
+    .card, .verdict, .methodology, .arch-step { background: white; border-color: #ccc; }
     .verdict { border-color: #22c55e; }
     a { color: #1a5276; }
   }
@@ -253,9 +299,9 @@
 <body>
 
 <div class="hero">
-  <span class="hero-eyebrow">Siddatwork Research Brief · May 2026</span>
+  <span class="hero-eyebrow">Siddatwork Research Brief · May 2026 · v2 (with X replies)</span>
   <h1>Safest Way to Let AI Update WordPress</h1>
-  <p>A research analysis of agentic WordPress editing approaches — how to let AI propose, preview, and publish changes without risking production.</p>
+  <p>A research brief on agentic WordPress editing — now informed by the full Katie Keith X thread (read logged-in), industry-standard practices, and WordPress security guidance.</p>
 </div>
 
 <div class="container">
@@ -263,25 +309,309 @@
   <!-- VERDICT -->
   <div class="verdict">
     <h3>Executive Verdict</h3>
-    <p><strong>Build a proposal-first connector:</strong> REST API or custom endpoint for content drafts + Git PRs for code + staging/preview + human approval + publish. MCP can be the agent-friendly wrapper, but only if its tools are narrow and permissioned. <strong>Never let agents connect as admin and mutate production directly.</strong></p>
+    <p><strong>Thread consensus:</strong> Most replying practitioners are <em>not</em> using an MCP. The two dominant patterns are (1) Claude/Codex calling the WordPress REST API with an Application Password and (2) Claude Code / Kimi / similar agents using WP-CLI over SSH. MCP works but has setup friction; helper plugins (Abilities, InstaWP) and commercial tools (Novamira, Helm Now, Albert, Atarim, Wprise) reduce that friction.</p>
+    <p><strong>Siddatwork recommendation (safety-first, unchanged in spirit):</strong> Even though many practitioners write directly to production with REST or WP-CLI, the safer default for a multi-site rollout is a <strong>proposal-first AI Change Gateway</strong>: agent → narrow tools → draft / staging → human approval → publish → audit + rollback. Use REST + Application Password as the transport (matching thread consensus), but constrain status to <code>draft</code>/<code>pending</code> and gate publishing behind a human.</p>
   </div>
 
-  <!-- THREAD STATUS -->
+  <!-- THREAD METHODOLOGY -->
   <div class="section">
-    <h2>X Thread Evidence</h2>
-    <div class="thread-status">
-      <h3>Data Transparency Notice</h3>
-      <p><strong>Original post visible:</strong> Katie Keith (@KatieKeithBarn2) asked:</p>
+    <h2>X Thread Evidence &amp; Methodology</h2>
+    <div class="methodology">
+      <h3>How the replies were collected</h3>
+      <p><strong>Original post:</strong> Katie Keith (<a href="https://x.com/katiekeithbarn2/status/2054181343387410572" target="_blank" style="color:var(--text-secondary);">@KatieKeithBarn2</a>):</p>
       <blockquote>Are you successfully using AI to directly update the content of your WordPress site? I haven't figured this out yet as the official MCP is so technical and the others look bloated, so I'd love to know what you're using.</blockquote>
-      <p><strong>Metrics:</strong> 37 replies · 1 repost · 12 likes · 10 bookmarks · ~2.4k views</p>
-      <p><strong>Reply access:</strong> 0 of 37 replies could be read. X requires login to view replies; guest API, Nitter mirrors, and search all redirect to login gate. <strong>No reply contents were fabricated.</strong></p>
-      <p><strong>Popularity vote:</strong> Cannot be counted from actual replies. The engineering safety vote below is based on industry-standard approaches and WordPress security best practices.</p>
+      <p><strong>Extraction method:</strong> Replies were read from <strong>logged-in X</strong> using Sidd/Billy's Chrome profile in a headless copy of Chrome. The full visible conversation (46 articles) was captured, including the original post, Katie's own follow-up replies, one ad (excluded from analysis), and visible community replies. Truncated replies from Dustin Hyle, Sybre Waaijer, Joel Jenkins, and <span class="handle">@init_sh</span> were expanded.</p>
+      <p><strong>Visible metrics at extraction:</strong> 38 replies · 1 repost · 13 likes · 10 bookmarks · ~2.6K views. Of these, ~36 community replies were analysable after removing Katie's own follow-ups and the ad.</p>
+      <p><strong>Katie's clarifications inside the thread:</strong> she means blog content plus page content without changing layouts (pages <em>and</em> posts). After several replies she also concludes: <em>"most people aren't even using an MCP, so I might try that."</em></p>
+      <p class="meta-row">No reply contents are fabricated. Names and handles below are exactly as they appeared in the thread.</p>
+    </div>
+  </div>
+
+  <!-- REPLY SIGNAL BREAKDOWN -->
+  <div class="section">
+    <h2>Reply-Signal Breakdown</h2>
+    <p style="font-size:14px; color:var(--text-secondary); margin-bottom:16px;">Each reply was tagged by the primary approach the practitioner described. Some replies fit more than one bucket; in those cases the bucket reflects the strongest signal in their reply.</p>
+
+    <div class="signal-grid">
+
+      <div class="card signal-card">
+        <span class="count">7</span>
+        <span class="count-label">replies</span>
+        <span class="badge badge-winner">Strongest signal</span>
+        <h3>REST API + Application Password</h3>
+        <p class="subtitle">Claude/Codex talks to <code>/wp-json/wp/v2/</code> directly</p>
+        <ul>
+          <li>Most-cited path — Claude "already knows" the WordPress REST API</li>
+          <li>Authentication via Application Password (not the admin password)</li>
+          <li>Often described as "no MCP needed"</li>
+          <li>Mentioned with staging caveats by some</li>
+        </ul>
+      </div>
+
+      <div class="card signal-card">
+        <span class="count">5</span>
+        <span class="count-label">replies</span>
+        <span class="badge badge-winner">Strong signal</span>
+        <h3>WP-CLI / SSH / Local Harness</h3>
+        <p class="subtitle">Agents shell in and run <code>wp post update</code></p>
+        <ul>
+          <li>"Fastest" path according to practitioners</li>
+          <li>Uses SSH keys (not passwords in prompts)</li>
+          <li>Claude Code / Kimi / OpenClaw / Hermes all reportedly comfortable</li>
+          <li>Requires server access and trusted runner</li>
+        </ul>
+      </div>
+
+      <div class="card signal-card">
+        <span class="count">6</span>
+        <span class="count-label">replies</span>
+        <span class="badge badge-caution">Possible but friction</span>
+        <h3>MCP &amp; Abilities Helpers</h3>
+        <p class="subtitle">Official MCP, InstaWP MCP, Abilities Plugin</p>
+        <ul>
+          <li>Confirmed working (Muhammad, Daniel, Keanan, Russell)</li>
+          <li>Setup friction reported by Jessica ("~10 tries")</li>
+          <li>Abilities Plugin + tutorial smoothes the path</li>
+          <li>Mark Jansen's Albert plugin packages MCP + assistant</li>
+        </ul>
+      </div>
+
+      <div class="card signal-card">
+        <span class="count">8</span>
+        <span class="count-label">mentions</span>
+        <span class="badge badge-info">Vendor-specific</span>
+        <h3>Commercial / Productized Tools</h3>
+        <p class="subtitle">Plug-and-play but vendor-locked</p>
+        <ul>
+          <li>Wprise.ai, Claude Cowork, InstaWP</li>
+          <li>Novamira (mentioned by 3 — Kamran, Sridhar, Simon)</li>
+          <li>Albert, Helm Now, Atarim beta, Printing Press</li>
+          <li>Need evaluation per use case; lock-in risk</li>
+        </ul>
+      </div>
+
+      <div class="card signal-card">
+        <span class="count">7</span>
+        <span class="count-label">replies</span>
+        <span class="badge badge-caution">Safety counter-signal</span>
+        <h3>Local-first / Manual Sync</h3>
+        <p class="subtitle">Author locally, push deliberately</p>
+        <ul>
+          <li>Markdown + frontmatter, custom sync (Derek)</li>
+          <li>Local edits, then manual paste / Gutenberg</li>
+          <li>Refined over months (Sybre)</li>
+          <li>Strongest "production-mutation isn't worth it" voice</li>
+        </ul>
+      </div>
+
+      <div class="card signal-card">
+        <span class="count">2</span>
+        <span class="count-label">explicit</span>
+        <span class="badge badge-caution">Compatibility caveat</span>
+        <h3>Page-Builder Cautions</h3>
+        <p class="subtitle">Elementor / wrappers hostile to direct AI writes</p>
+        <ul>
+          <li>Cody: Elementor "bad for AI direct use"</li>
+          <li>Joel: page-editor wrappers often fail</li>
+          <li>Both: Gutenberg + GenerateBlocks + JSON are easy</li>
+          <li>ACF works after toggling REST exposure</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NAMED EXAMPLES -->
+  <div class="section">
+    <h2>Key Named Examples from the Thread</h2>
+    <div class="card">
+
+      <div class="example">
+        <p class="who">Alex Mansfield <span class="handle">@alexmansfield</span></p>
+        <p>"You may not need MCP. Claude already knows the standard REST API well." Offers to help set up MCP if needed.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Darshan Dagli <span class="handle">@darshan_dagli</span></p>
+        <p>Did it from Claude chat by handing it an Application Password — direct connection, no MCP. Katie's reply: "Interesting, so no MCP needed."</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Erick Fogtman <span class="handle">@erickfogtman</span></p>
+        <p>Reports "great success" connecting Claude Code via WP REST API. Workflow: create key, scope permissions, share with the agent. Recommends a staging test first.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Cody Schuldt <span class="handle">@codylschuldt</span></p>
+        <p>Uses Application Password / REST API from Codex. Has the agent read page-builder docs. Verdict: Elementor is bad for direct AI use; GenerateBlocks / Gutenberg are easy because of JSON. Also training Hermes on it.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Joel Jenkins <span class="handle">@joeljenkins801</span></p>
+        <p>"Easiest way is the standard WordPress REST API." Gutenberg 100%; ACF works after toggles; page editors often fail due to wrappers. Building a plugin to smooth this.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Dustin Hyle <span class="handle">@dustinhyle</span></p>
+        <p>Locally stored SSH key. Tells Kimi Code / Claude Code / OpenClaw / Hermes to SSH in and change things — no MCP required, WP-CLI fastest. The key avoids putting an SSH password into a prompt. Has used all the methods in practice.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Leland Fiegel <span class="handle">@lelandf</span></p>
+        <p>Uses WP-CLI to update a post by ID. Has to nudge the agent toward WP-CLI explicitly, or it tries alternatives.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Danny van Kooten <span class="handle">@dannyvankooten</span></p>
+        <p>Local AI harness + WP-CLI as the connector to production.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Marcin Dudek <span class="handle">@MythThrazz</span></p>
+        <p>"WP-CLI via SSH, all the time."</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Alan Fuller <span class="handle">@alanefuller</span></p>
+        <p>Has done text and block changes successfully — Claude Code knows WP-CLI well when server access + WP-CLI are available; can read post content and write it back.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Keanan Koppenhaver <span class="handle">@KKoppenhaver</span></p>
+        <p>Combines a small Abilities helper plugin with the official MCP. Wrote an article titled "Claude Code is my new WordPress editor."</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Russell Aaron <span class="handle">@enqueue_russ</span></p>
+        <p>Uses the <span class="handle">@williamsba</span> tutorial plus the Abilities Plugin on GitHub. Once MCP is set up across local / staging / prod, "it's easy."</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Jessica Risch <span class="handle">@jessie_risch</span></p>
+        <p>Struggled with WordPress MCP + Claude Desktop. Took ~10 tries; felt like an old-school WordPress install. Eventually got it working and is releasing a video.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Daniel <span class="handle">@hiayoola</span></p>
+        <p>Set up a quick MCP using InstaWP + Claude. Can manage posts/pages/everything editable; shares an InstaWP guide.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Mark Jansen <span class="handle">@mark_jansen</span></p>
+        <p>Plugin <em>Albert — The AI Butler</em> (wordpress.org) connects WP MCP to an AI assistant.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Mike Valera <span class="handle">@mikevalera</span></p>
+        <p>Helm Now talks directly to WordPress: assign an agent task like a person and it logs in, does the work, reports results. Handles WooCommerce too; supports parallel, collaborative, scheduled, and repeat tasks.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Sridhar Katakam <span class="handle">@srikat</span> &amp; Simon Harper <span class="handle">@SRHDesign</span></p>
+        <p>Both recommend Novamira / Novamira Pro for good WordPress coverage. Sridhar: "best thing to happen to WordPress since Bricks."</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Anubhav Gupta <span class="handle">@GuptaAnubhav12</span></p>
+        <p>Wprise.ai — clean flow to build, fix, and deploy in one click; plain-English prompts; secure sandbox before going live.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Stephanie Novak <span class="handle">@ContentBySteph</span></p>
+        <p>Claude Cowork can update almost everything in WordPress with a few manual clicks; Claude walks the user through the steps.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Zachery Mimbs <span class="handle">@ZacheryMimbsB</span></p>
+        <p>Atarim beta: an AI team finds issues and can fix them with one click from inside a WP plugin.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Mike Toney-Hoffman <span class="handle">@MikeMKTs</span></p>
+        <p>WordPress REST API + GA4 + GSC + Bing APIs combined with Claude Cowork — works well end-to-end.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Sybre Waaijer <span class="handle">@SybreWaaijer</span></p>
+        <p>Manages content locally for data resiliency; uses plans / prompts / skills / instructions to drive AI writing. Took months to refine — near one-shot now, but still proofreads.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Paolo M. Tajani <span class="handle">@paol_taj</span></p>
+        <p>Prefers control. Edits locally, then manually applies live. Says he doesn't make enough edits to justify direct AI writes.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Wade Sonenberg <span class="handle">@SkinnyWaterApps</span></p>
+        <p>Two sites — templates everything except blog posts. For posts: hand AI a username/password, or generate markdown to paste into Gutenberg.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Derek Ashauer <span class="handle">@DerekAshauer</span></p>
+        <p>Custom sync tool the AI built itself: content lives in markdown files with frontmatter; main feature pages are custom page templates with content directly in them.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Dipak Gajjar <span class="handle">@dipakcgajjar</span></p>
+        <p>Drafts with Perplexity, manually pastes into WordPress. More reliable than the direct integrations he's tried.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Bojan Josifoski <span class="handle">@twistedroute</span></p>
+        <p>"Give the AI an app password and it will do most of the content work."</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Ajay D'Souza <span class="handle">@ajaydsouza</span></p>
+        <p>Debating a local-synced website to author content locally and push to main site; focused on KB articles.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Aditya R Sharma <span class="handle">@adityaarsharma</span></p>
+        <p>Not fully direct, but backend-edit frequency has dropped a lot once AI is in the loop.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Jonathan Drake <span class="handle">@JonathanDrake</span></p>
+        <p>Suggests building your own CLI; points to printingpress.dev.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Zeeshan <span class="handle">@zeeshanraza</span></p>
+        <p>Generates articles as HTML through Claude, uploads directly into page builders.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">@init_sh</p>
+        <p>Runs OpenClaw / Hermes directly on the server with guardrails — Telegram bot + skill loop covering WP version, plugins, theme. Creates/edits/deletes posts via the bot, no MCP. (This is Sidd / Billy's own setup.)</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Kamran Abdul Aziz <span class="handle">@eKamrans</span></p>
+        <p>Novamira MCP — "helps a lot."</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Muhammad <span class="handle">@muhsinlk</span></p>
+        <p>Published an article using Claude + MCP; recommends the <span class="handle">@williamsba</span> video walk-through.</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Ionut <span class="handle">@hackinglife7</span></p>
+        <p>Asked Katie whether she meant landing pages or content; Katie answered "both — pages and posts."</p>
+      </div>
+
+      <div class="example">
+        <p class="who">Steve Woody <span class="handle">@STEVEW00DY</span></p>
+        <p>Recommends the <span class="handle">@jjack_arturo</span> version of the workflow.</p>
+      </div>
+
     </div>
   </div>
 
   <!-- POPULARITY vs SAFETY VOTE -->
   <div class="section">
-    <h2>Popularity Vote vs Safety Vote</h2>
+    <h2>Thread Popularity vs Engineering Safety</h2>
     <div class="card">
       <table>
         <tr>
@@ -292,53 +622,60 @@
         </tr>
         <tr>
           <td>REST API drafts + staging + approval</td>
-          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--green);">High (7 direct)</td>
           <td style="color:var(--green);">★★★★★</td>
           <td><span class="badge badge-winner">Winner</span></td>
         </tr>
         <tr>
+          <td>WP-CLI over SSH (with guardrails)</td>
+          <td style="color:var(--green);">High (5 direct)</td>
+          <td style="color:var(--amber);">★★★☆☆</td>
+          <td><span class="badge badge-caution">Practitioner favourite</span></td>
+        </tr>
+        <tr>
           <td>Narrow MCP wrapper over REST</td>
-          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--amber);">Modest (6 use MCP variants)</td>
           <td style="color:var(--green);">★★★★☆</td>
           <td><span class="badge badge-good">Good layer</span></td>
         </tr>
         <tr>
           <td>Custom proposal plugin/endpoints</td>
-          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--text-muted);">Few — Joel building one; Albert / Abilities adjacent</td>
           <td style="color:var(--green);">★★★★☆</td>
           <td><span class="badge badge-good">Excellent</span></td>
         </tr>
         <tr>
           <td>Official WordPress MCP (broad)</td>
-          <td style="color:var(--text-muted);">Mentioned</td>
+          <td style="color:var(--amber);">Cited but friction (Jessica, Muhammad, Keanan, Russell)</td>
           <td style="color:var(--amber);">★★★☆☆</td>
           <td><span class="badge badge-caution">Narrow it</span></td>
         </tr>
         <tr>
-          <td>Third-party plugins/tools</td>
-          <td style="color:var(--text-muted);">Mentioned</td>
-          <td style="color:var(--amber);">★★☆☆☆</td>
+          <td>Commercial / vendor tools (Novamira, Helm, Albert, Wprise, Atarim, Cowork)</td>
+          <td style="color:var(--amber);">Several mentions (8)</td>
+          <td style="color:var(--amber);">★★★☆☆</td>
           <td><span class="badge badge-caution">Evaluate carefully</span></td>
         </tr>
         <tr>
+          <td>Local-first / markdown / manual sync</td>
+          <td style="color:var(--amber);">Strong counter-current (7)</td>
+          <td style="color:var(--green);">★★★★★</td>
+          <td><span class="badge badge-good">Resilient</span></td>
+        </tr>
+        <tr>
           <td>WPGraphQL mutations</td>
-          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--text-muted);">Not mentioned in thread</td>
           <td style="color:var(--amber);">★★★☆☆</td>
           <td><span class="badge badge-caution">Same guardrails</span></td>
         </tr>
         <tr>
-          <td>WP-CLI over SSH</td>
-          <td style="color:var(--text-muted);">Unknown</td>
-          <td style="color:var(--amber);">★★★☆☆</td>
-          <td><span class="badge badge-caution">Deploy only</span></td>
-        </tr>
-        <tr>
           <td>Direct database writes</td>
-          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--text-muted);">None recommend it</td>
           <td style="color:var(--red);">★☆☆☆☆</td>
           <td><span class="badge badge-danger">Avoid</span></td>
         </tr>
       </table>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:10px;">Popularity counts only the replies in this specific thread (~36 community replies analysable). Safety ratings come from WordPress security best practices and standard engineering guardrails, not popularity.</p>
     </div>
   </div>
 
@@ -350,8 +687,9 @@
       <div class="card">
         <span class="badge badge-winner">Recommended</span>
         <h3>REST API Drafts + Staging</h3>
-        <p class="subtitle">WordPress-native · Safest default</p>
+        <p class="subtitle">WordPress-native · Matches thread consensus · Safest default</p>
         <ul>
+          <li>Reflects the most-cited reply pattern (Alex M., Darshan, Erick, Cody, Joel, Mike T-H, Bojan)</li>
           <li>AI creates/updates as <code>draft</code> or <code>pending</code> status only</li>
           <li>Preview via native WordPress revisions</li>
           <li>Publish requires separate human action</li>
@@ -362,9 +700,22 @@
       </div>
 
       <div class="card">
+        <span class="badge badge-caution">Practitioner favourite</span>
+        <h3>WP-CLI over SSH</h3>
+        <p class="subtitle">Fast, no-MCP path — Dustin, Leland, Danny, Alan, Marcin</p>
+        <ul>
+          <li>"WP-CLI fastest" was a recurring claim — agents already know it</li>
+          <li>SSH key, not password, in agent's environment</li>
+          <li>Excellent for maintenance, deployments, migrations, batch updates</li>
+          <li>For routine content writes, still prefer REST drafts → human publish</li>
+          <li>Wrap commands in reviewed scripts; staging first</li>
+        </ul>
+      </div>
+
+      <div class="card">
         <span class="badge badge-good">Good Layer</span>
         <h3>Narrow MCP Wrapper</h3>
-        <p class="subtitle">Agent-friendly interface over REST</p>
+        <p class="subtitle">Agent-friendly interface over REST — Abilities, Albert, InstaWP all do this</p>
         <ul>
           <li>Expose only safe tools: <code>create_draft</code>, <code>update_draft</code>, <code>generate_preview</code>, <code>request_approval</code></li>
           <li>Do NOT expose: <code>run_sql</code>, <code>edit_theme_file</code>, <code>install_plugin</code>, <code>update_option</code></li>
@@ -389,43 +740,55 @@
       <div class="card">
         <span class="badge badge-caution">Narrow It</span>
         <h3>Official WordPress MCP</h3>
-        <p class="subtitle">Mentioned by Katie Keith as "too technical"</p>
+        <p class="subtitle">Cited as "too technical" by Katie; works after setup (Jessica's ~10 tries)</p>
         <ul>
-          <li>WordPress MCP adapter exists but exposes broad surface</li>
-          <li>Safe only if tools are restricted to draft/preview/propose</li>
+          <li>WordPress MCP adapter exists but exposes a broad surface</li>
+          <li>Safe only if tools are restricted to draft / preview / propose</li>
           <li>Risk: broad tools could mutate production directly</li>
-          <li>Wrap with custom permission layer before using in production</li>
+          <li>Wrap with a custom permission layer before any production use</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-info">Vendor-specific</span>
+        <h3>Commercial Tools</h3>
+        <p class="subtitle">Novamira, Helm Now, Albert, Wprise, Atarim, Claude Cowork, InstaWP</p>
+        <ul>
+          <li>Lower setup friction; opinionated workflows</li>
+          <li>Vendor lock-in, opaque permission models</li>
+          <li>Useful for single-site rollouts where speed beats portability</li>
+          <li>Same staging / approval guardrails still apply</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-good">Resilient</span>
+        <h3>Local-first / Markdown Sync</h3>
+        <p class="subtitle">Sybre, Derek, Ajay, Wade, Paolo, Dipak, Zeeshan</p>
+        <ul>
+          <li>Content lives in version-controlled markdown / frontmatter</li>
+          <li>Push to production is deliberate, scripted, and reversible</li>
+          <li>Strongest resiliency story; weakest "agentic" feel</li>
+          <li>Worth pairing with REST publishing as the deploy step</li>
         </ul>
       </div>
 
       <div class="card">
         <span class="badge badge-caution">Same Guardrails Needed</span>
         <h3>WPGraphQL</h3>
-        <p class="subtitle">Typed schema for content access</p>
+        <p class="subtitle">Typed schema — not mentioned in thread, included for completeness</p>
         <ul>
           <li>Authenticated mutations map to WP capabilities</li>
           <li>Useful if stack already uses GraphQL</li>
-          <li>Same approval/staging guardrails apply</li>
-          <li>REST remains more WordPress-standard baseline</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <span class="badge badge-caution">Deploy Only</span>
-        <h3>WP-CLI over SSH</h3>
-        <p class="subtitle">Admin automation, not routine AI editing</p>
-        <ul>
-          <li>Good for: maintenance, deployments, migrations, cache flushes</li>
-          <li>Restrict SSH keys/users, staging first</li>
-          <li>Wrap commands in reviewed scripts</li>
-          <li>Not for routine AI content creation</li>
+          <li>Same approval / staging guardrails apply</li>
+          <li>REST remains the more WordPress-standard baseline</li>
         </ul>
       </div>
 
       <div class="card">
         <span class="badge badge-danger">Avoid</span>
         <h3>Direct Database Writes</h3>
-        <p class="subtitle">Bypasses all WordPress safety layers</p>
+        <p class="subtitle">Bypasses all WordPress safety layers — nobody in the thread suggested this</p>
         <ul>
           <li>Bypasses hooks, sanitization, cache, revisions, capabilities</li>
           <li>Can corrupt serialized data and relationships</li>
@@ -433,6 +796,20 @@
         </ul>
       </div>
 
+    </div>
+  </div>
+
+  <!-- PAGE BUILDER WARNING -->
+  <div class="section">
+    <h2>Page-Builder Compatibility</h2>
+    <div class="card">
+      <p>Two practitioners (Cody Schuldt and Joel Jenkins) independently flagged the same issue: <strong>page-builder wrappers are hostile to direct AI writes.</strong> Their guidance:</p>
+      <ul>
+        <li><strong>Easy for AI:</strong> Gutenberg core blocks, GenerateBlocks — clean JSON-serialised post content the agent can read and rewrite.</li>
+        <li><strong>Works with care:</strong> ACF fields, once the right toggles expose them through REST.</li>
+        <li><strong>Hard for AI:</strong> Elementor, Beaver Builder, and similar page builders — their wrapper formats trip up direct edits and round-tripping.</li>
+      </ul>
+      <p style="margin-top:10px;">If a target site uses a page builder, prefer a proposal-style edit (draft + preview) where the human verifies layout integrity before publish.</p>
     </div>
   </div>
 
@@ -449,8 +826,8 @@
       <div class="arch-arrow">→</div>
       <div class="arch-step">
         <span class="arch-step-num">2</span>
-        <h4>Gateway / MCP</h4>
-        <p>Narrow tools, schema validation, least privilege.</p>
+        <h4>Gateway</h4>
+        <p>REST + Application Password (or narrow MCP). Schema validation, least privilege.</p>
       </div>
       <div class="arch-arrow">→</div>
       <div class="arch-step">
@@ -480,7 +857,7 @@
 
     <div class="card">
       <h3>For Siddatwork's WordPress Rollout</h3>
-      <p>Do not let agents "connect to WordPress" as admin and mutate production. Build a proposal-first connector: REST/custom endpoint for content drafts + Git PRs for code + preview/staging + approval + publish. MCP can be the agent-friendly wrapper, but only if its tools are narrow and permissioned.</p>
+      <p>The thread shows that many practitioners successfully give Claude an Application Password and let it write — that's a legitimate, working approach. For a <em>multi-site</em> rollout where one mistake propagates, still build the proposal-first gateway: REST/custom endpoint for content drafts + Git PRs for code + preview/staging + human approval + publish. MCP can be the agent-friendly wrapper. WP-CLI is the right tool for deploys, migrations, and batch maintenance, not routine content writes.</p>
     </div>
   </div>
 
@@ -489,12 +866,12 @@
     <h2>Implementation Playbook</h2>
 
     <div class="card">
-      <h3>Step 1: Set Up AI Service User</h3>
+      <h3>Step 1: Set Up an AI Service User</h3>
       <ul>
         <li>Create a dedicated WordPress user for the AI agent</li>
         <li>Assign only required capabilities: <code>edit_posts</code>, <code>upload_files</code></li>
         <li>Do NOT give <code>administrator</code>, <code>manage_options</code>, or <code>edit_others_posts</code></li>
-        <li>Generate Application Password for API authentication over HTTPS</li>
+        <li>Generate an Application Password for API authentication over HTTPS (this is what most thread replies use)</li>
       </ul>
     </div>
 
@@ -503,8 +880,8 @@
       <ul>
         <li>AI creates posts/pages with status <code>draft</code>, <code>pending</code>, or custom <code>ai-draft</code></li>
         <li>Use <code>wp_insert_post()</code> / REST API <code>POST /wp/v2/posts</code> with <code>status: draft</code></li>
-        <li>Never allow AI to set <code>status: publish</code> directly</li>
-        <li>Store AI prompt/change summary in post meta for audit</li>
+        <li>Never allow the AI user to set <code>status: publish</code> directly</li>
+        <li>Store AI prompt / change summary in post meta for audit</li>
       </ul>
     </div>
 
@@ -513,7 +890,7 @@
       <ul>
         <li>Use WordPress native preview: <code>?preview=true</code> on draft posts</li>
         <li>For code changes: branch → PR → CI/lint/tests → staging environment</li>
-        <li>Generate shareable preview URL for human reviewer</li>
+        <li>Generate a shareable preview URL for the human reviewer</li>
       </ul>
     </div>
 
@@ -522,7 +899,7 @@
       <ul>
         <li>Editor/admin reviews preview, checks SEO, mobile rendering, content accuracy</li>
         <li>Approval changes status from <code>pending</code> to <code>publish</code></li>
-        <li>Use custom approval endpoint or WordPress editorial workflow</li>
+        <li>Use a custom approval endpoint or WordPress editorial workflow</li>
         <li>Log approver, timestamp, and any modifications made during review</li>
       </ul>
     </div>
@@ -536,6 +913,15 @@
         <li>Custom audit log: actor, prompt, object ID, diff, timestamp, approval state</li>
       </ul>
     </div>
+
+    <div class="card">
+      <h3>Step 6 (optional): WP-CLI for Deploys</h3>
+      <ul>
+        <li>Reserve WP-CLI / SSH for maintenance, batch fixes, migrations</li>
+        <li>SSH key only — no password in prompts (Dustin's rule)</li>
+        <li>Wrap WP-CLI commands in reviewed scripts; staging before prod</li>
+      </ul>
+    </div>
   </div>
 
   <!-- SECURITY CHECKLIST -->
@@ -544,20 +930,21 @@
     <div class="card">
       <ul class="checklist">
         <li>HTTPS enforced for all API communication</li>
-        <li>Application Passwords (not admin password) for AI authentication</li>
+        <li>Application Passwords (not the admin password) for AI authentication</li>
         <li>Dedicated AI user with minimal capabilities — never administrator</li>
         <li><code>permission_callback</code> on all custom REST endpoints</li>
         <li><code>current_user_can()</code> checks before any mutation</li>
         <li>Input validation and sanitization on all AI-submitted content</li>
         <li>Output escaping when rendering AI-generated content</li>
-        <li>Nonces for any browser/cookie-authenticated requests</li>
+        <li>Nonces for any browser / cookie-authenticated requests</li>
         <li>Rate limiting on AI endpoints to prevent abuse</li>
-        <li>Draft/pending status only — AI cannot set <code>publish</code></li>
+        <li>Draft / pending status only — AI cannot set <code>publish</code></li>
         <li>Audit log for every AI action with full context</li>
         <li>Automated backups before batch AI operations</li>
         <li>No direct database writes — use WordPress APIs only</li>
         <li>No <code>update_option</code>, <code>install_plugin</code>, or <code>edit_theme_file</code> exposed to AI</li>
-        <li>Staging/preview verification before any production publish</li>
+        <li>Staging / preview verification before any production publish</li>
+        <li>SSH keys (never passwords) for any WP-CLI access path</li>
       </ul>
     </div>
   </div>
@@ -575,9 +962,16 @@
       </p>
       <p style="margin-top:16px;"><strong>What interface does the AI agent use?</strong></p>
       <p style="margin-left:20px;">
-        <code>Direct API calls</code> → REST API with Application Password<br>
-        <code>Agent framework (Claude, GPT, etc.)</code> → MCP adapter wrapping narrow REST tools<br>
-        <code>CI/CD pipeline</code> → WP-CLI in deployment scripts, staging first
+        <code>Direct API calls</code> → REST API with Application Password (thread default)<br>
+        <code>Agent framework (Claude Code, Codex, Hermes)</code> → REST or narrow MCP adapter<br>
+        <code>Maintenance / deploys</code> → WP-CLI over SSH with key auth, staging first<br>
+        <code>Single-site quick start</code> → Commercial tool (Novamira/Helm/Albert) with eyes-open lock-in
+      </p>
+      <p style="margin-top:16px;"><strong>What does the front-end use?</strong></p>
+      <p style="margin-left:20px;">
+        <code>Gutenberg / GenerateBlocks</code> → AI-friendly; direct REST writes work cleanly<br>
+        <code>ACF</code> → Works with REST after toggling field REST exposure<br>
+        <code>Elementor / page builders</code> → Prefer proposal/draft + human visual check (Cody &amp; Joel's warning)
       </p>
       <p style="margin-top:16px;"><strong>How many WordPress sites?</strong></p>
       <p style="margin-left:20px;">
@@ -630,7 +1024,7 @@
       </ul>
       <h3 style="font-size:14px;color:var(--text-muted);margin-bottom:8px;margin-top:16px;">Original Thread</h3>
       <ul>
-        <li><a href="https://x.com/katiekeithbarn2/status/2054181343387410572" target="_blank">Katie Keith's X post (replies require login)</a></li>
+        <li><a href="https://x.com/katiekeithbarn2/status/2054181343387410572" target="_blank">Katie Keith's X post (replies read via logged-in X session)</a></li>
       </ul>
     </div>
   </div>
@@ -638,7 +1032,7 @@
 </div>
 
 <footer>
-  Prepared for Siddatwork · May 2026 · AI Change Gateway for WordPress Research Brief
+  Prepared for Siddatwork · May 2026 · AI Change Gateway for WordPress · v2 with logged-in X replies
 </footer>
 
 </body>
