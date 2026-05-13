@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Change Gateway for WordPress — Research Brief</title>
+<style>
+  :root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #111111;
+    --bg-card: #1a1a1a;
+    --bg-hover: #1e1e1e;
+    --bg-active: #252525;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --text-muted: #666666;
+    --accent: #ffffff;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --border: #2a2a2a;
+    --radius: 6px;
+    --radius-lg: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 24px 48px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(26px, 5vw, 42px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; line-height: 1.2; }
+  .hero p { font-size: 16px; color: var(--text-secondary); max-width: 640px; margin: 0 auto; }
+
+  .container { max-width: 880px; margin: 0 auto; padding: 32px 16px 64px; }
+
+  .section { margin-bottom: 40px; }
+  .section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+
+  /* VERDICT CARD */
+  .verdict {
+    background: var(--bg-card);
+    border: 1px solid var(--green);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-bottom: 32px;
+  }
+  .verdict h3 { font-size: 18px; color: var(--green); margin-bottom: 8px; }
+  .verdict p { color: var(--text-secondary); font-size: 15px; }
+  .verdict strong { color: var(--text-primary); }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: #3a3a3a; }
+  .card h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .card .subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+  .card p, .card li { font-size: 14px; color: var(--text-secondary); }
+  .card ul, .card ol { padding-left: 20px; margin-top: 6px; }
+  .card li { margin-bottom: 4px; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  .badge-winner { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+  .badge-good { background: rgba(59, 130, 246, 0.15); color: var(--blue); }
+  .badge-caution { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+  .badge-danger { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+
+  /* THREAD STATUS */
+  .thread-status {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .thread-status h3 { font-size: 15px; color: var(--amber); margin-bottom: 6px; }
+  .thread-status p { font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
+  .thread-status blockquote {
+    border-left: 2px solid var(--border);
+    padding-left: 14px;
+    margin: 10px 0;
+    color: var(--text-secondary);
+    font-style: italic;
+    font-size: 14px;
+  }
+
+  /* COMPARISON GRID */
+  .approach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  /* ARCHITECTURE DIAGRAM */
+  .arch-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-items: stretch;
+    margin: 20px 0;
+  }
+  .arch-step {
+    flex: 1;
+    min-width: 120px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 16px 12px;
+    text-align: center;
+    position: relative;
+  }
+  .arch-step:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+  .arch-step:last-child { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+  .arch-step-num {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background: var(--bg-active);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 24px;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+  }
+  .arch-step h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .arch-step p { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+  .arch-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    color: var(--text-muted);
+    padding: 0 2px;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist li::before { content: '☐ '; color: var(--text-muted); }
+
+  /* DECISION TREE */
+  .decision { font-size: 14px; color: var(--text-secondary); }
+  .decision code {
+    background: var(--bg-active);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--text-primary);
+  }
+
+  /* SOURCES */
+  .sources a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s, border-color 0.2s;
+    word-break: break-all;
+  }
+  .sources a:hover { color: var(--text-primary); border-color: var(--text-primary); }
+  .sources ul { padding-left: 18px; }
+  .sources li { font-size: 13px; margin-bottom: 6px; color: var(--text-secondary); }
+
+  /* VOTE TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 12px 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { font-weight: 600; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  td { color: var(--text-secondary); }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 24px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media print {
+    body { background: white; color: #000; }
+    .hero { background: none; color: #000; border-bottom: 2px solid #000; }
+    .hero p, .card p, .card li, td, .checklist li { color: #333; }
+    .card, .verdict, .thread-status, .arch-step { background: white; border-color: #ccc; }
+    .verdict { border-color: #22c55e; }
+    a { color: #1a5276; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 36px 16px 28px; }
+    .container { padding: 20px 12px 40px; }
+    .card { padding: 14px; }
+    .arch-flow { flex-direction: column; }
+    .arch-step { border-radius: 0; }
+    .arch-step:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .arch-step:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+    .arch-arrow { justify-content: center; transform: rotate(90deg); padding: 4px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-eyebrow">Siddatwork Research Brief · May 2026</span>
+  <h1>Safest Way to Let AI Update WordPress</h1>
+  <p>A research analysis of agentic WordPress editing approaches — how to let AI propose, preview, and publish changes without risking production.</p>
+</div>
+
+<div class="container">
+
+  <!-- VERDICT -->
+  <div class="verdict">
+    <h3>Executive Verdict</h3>
+    <p><strong>Build a proposal-first connector:</strong> REST API or custom endpoint for content drafts + Git PRs for code + staging/preview + human approval + publish. MCP can be the agent-friendly wrapper, but only if its tools are narrow and permissioned. <strong>Never let agents connect as admin and mutate production directly.</strong></p>
+  </div>
+
+  <!-- THREAD STATUS -->
+  <div class="section">
+    <h2>X Thread Evidence</h2>
+    <div class="thread-status">
+      <h3>Data Transparency Notice</h3>
+      <p><strong>Original post visible:</strong> Katie Keith (@KatieKeithBarn2) asked:</p>
+      <blockquote>Are you successfully using AI to directly update the content of your WordPress site? I haven't figured this out yet as the official MCP is so technical and the others look bloated, so I'd love to know what you're using.</blockquote>
+      <p><strong>Metrics:</strong> 37 replies · 1 repost · 12 likes · 10 bookmarks · ~2.4k views</p>
+      <p><strong>Reply access:</strong> 0 of 37 replies could be read. X requires login to view replies; guest API, Nitter mirrors, and search all redirect to login gate. <strong>No reply contents were fabricated.</strong></p>
+      <p><strong>Popularity vote:</strong> Cannot be counted from actual replies. The engineering safety vote below is based on industry-standard approaches and WordPress security best practices.</p>
+    </div>
+  </div>
+
+  <!-- POPULARITY vs SAFETY VOTE -->
+  <div class="section">
+    <h2>Popularity Vote vs Safety Vote</h2>
+    <div class="card">
+      <table>
+        <tr>
+          <th>Approach</th>
+          <th>Thread Popularity</th>
+          <th>Safety Rating</th>
+          <th>Recommendation</th>
+        </tr>
+        <tr>
+          <td>REST API drafts + staging + approval</td>
+          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--green);">★★★★★</td>
+          <td><span class="badge badge-winner">Winner</span></td>
+        </tr>
+        <tr>
+          <td>Narrow MCP wrapper over REST</td>
+          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--green);">★★★★☆</td>
+          <td><span class="badge badge-good">Good layer</span></td>
+        </tr>
+        <tr>
+          <td>Custom proposal plugin/endpoints</td>
+          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--green);">★★★★☆</td>
+          <td><span class="badge badge-good">Excellent</span></td>
+        </tr>
+        <tr>
+          <td>Official WordPress MCP (broad)</td>
+          <td style="color:var(--text-muted);">Mentioned</td>
+          <td style="color:var(--amber);">★★★☆☆</td>
+          <td><span class="badge badge-caution">Narrow it</span></td>
+        </tr>
+        <tr>
+          <td>Third-party plugins/tools</td>
+          <td style="color:var(--text-muted);">Mentioned</td>
+          <td style="color:var(--amber);">★★☆☆☆</td>
+          <td><span class="badge badge-caution">Evaluate carefully</span></td>
+        </tr>
+        <tr>
+          <td>WPGraphQL mutations</td>
+          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--amber);">★★★☆☆</td>
+          <td><span class="badge badge-caution">Same guardrails</span></td>
+        </tr>
+        <tr>
+          <td>WP-CLI over SSH</td>
+          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--amber);">★★★☆☆</td>
+          <td><span class="badge badge-caution">Deploy only</span></td>
+        </tr>
+        <tr>
+          <td>Direct database writes</td>
+          <td style="color:var(--text-muted);">Unknown</td>
+          <td style="color:var(--red);">★☆☆☆☆</td>
+          <td><span class="badge badge-danger">Avoid</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- APPROACH COMPARISON -->
+  <div class="section">
+    <h2>Approach Comparison</h2>
+    <div class="approach-grid">
+
+      <div class="card">
+        <span class="badge badge-winner">Recommended</span>
+        <h3>REST API Drafts + Staging</h3>
+        <p class="subtitle">WordPress-native · Safest default</p>
+        <ul>
+          <li>AI creates/updates as <code>draft</code> or <code>pending</code> status only</li>
+          <li>Preview via native WordPress revisions</li>
+          <li>Publish requires separate human action</li>
+          <li>Application Passwords over HTTPS</li>
+          <li>Dedicated AI user with minimal capabilities (e.g. <code>edit_posts</code> only)</li>
+          <li>Full audit trail via revisions + custom logging</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-good">Good Layer</span>
+        <h3>Narrow MCP Wrapper</h3>
+        <p class="subtitle">Agent-friendly interface over REST</p>
+        <ul>
+          <li>Expose only safe tools: <code>create_draft</code>, <code>update_draft</code>, <code>generate_preview</code>, <code>request_approval</code></li>
+          <li>Do NOT expose: <code>run_sql</code>, <code>edit_theme_file</code>, <code>install_plugin</code>, <code>update_option</code></li>
+          <li>MCP enforces capability checks and approval gates</li>
+          <li>Useful as interface, not as security model</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-good">Excellent Control</span>
+        <h3>Custom Proposal Plugin</h3>
+        <p class="subtitle">Purpose-built endpoints for AI changes</p>
+        <ul>
+          <li><code>POST /ai-change/v1/proposals</code> — create proposal</li>
+          <li><code>GET /ai-change/v1/proposals/{id}/preview</code> — render preview</li>
+          <li><code>POST /ai-change/v1/proposals/{id}/approve</code> — human approval</li>
+          <li><code>POST /ai-change/v1/proposals/{id}/publish</code> — separate permission</li>
+          <li>Requires <code>permission_callback</code>, nonces, input validation</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-caution">Narrow It</span>
+        <h3>Official WordPress MCP</h3>
+        <p class="subtitle">Mentioned by Katie Keith as "too technical"</p>
+        <ul>
+          <li>WordPress MCP adapter exists but exposes broad surface</li>
+          <li>Safe only if tools are restricted to draft/preview/propose</li>
+          <li>Risk: broad tools could mutate production directly</li>
+          <li>Wrap with custom permission layer before using in production</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-caution">Same Guardrails Needed</span>
+        <h3>WPGraphQL</h3>
+        <p class="subtitle">Typed schema for content access</p>
+        <ul>
+          <li>Authenticated mutations map to WP capabilities</li>
+          <li>Useful if stack already uses GraphQL</li>
+          <li>Same approval/staging guardrails apply</li>
+          <li>REST remains more WordPress-standard baseline</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-caution">Deploy Only</span>
+        <h3>WP-CLI over SSH</h3>
+        <p class="subtitle">Admin automation, not routine AI editing</p>
+        <ul>
+          <li>Good for: maintenance, deployments, migrations, cache flushes</li>
+          <li>Restrict SSH keys/users, staging first</li>
+          <li>Wrap commands in reviewed scripts</li>
+          <li>Not for routine AI content creation</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-danger">Avoid</span>
+        <h3>Direct Database Writes</h3>
+        <p class="subtitle">Bypasses all WordPress safety layers</p>
+        <ul>
+          <li>Bypasses hooks, sanitization, cache, revisions, capabilities</li>
+          <li>Can corrupt serialized data and relationships</li>
+          <li>If unavoidable: staging, full backup, <code>$wpdb->prepare()</code>, before/after diffs</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE DIAGRAM -->
+  <div class="section">
+    <h2>Recommended Architecture: AI Change Gateway</h2>
+
+    <div class="arch-flow">
+      <div class="arch-step">
+        <span class="arch-step-num">1</span>
+        <h4>Agent / AI</h4>
+        <p>Makes proposals only. Never writes to production.</p>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">
+        <span class="arch-step-num">2</span>
+        <h4>Gateway / MCP</h4>
+        <p>Narrow tools, schema validation, least privilege.</p>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">
+        <span class="arch-step-num">3</span>
+        <h4>Staging / Draft</h4>
+        <p>Writes drafts only. Generates preview URL + diffs.</p>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">
+        <span class="arch-step-num">4</span>
+        <h4>Human Review</h4>
+        <p>Editor reviews preview, SEO, mobile, content diff.</p>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">
+        <span class="arch-step-num">5</span>
+        <h4>Publish / Deploy</h4>
+        <p>Separate credential. Branch merge for code, publish for content.</p>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step">
+        <span class="arch-step-num">6</span>
+        <h4>Audit / Rollback</h4>
+        <p>Git revert, WP revisions, backups, audit log.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>For Siddatwork's WordPress Rollout</h3>
+      <p>Do not let agents "connect to WordPress" as admin and mutate production. Build a proposal-first connector: REST/custom endpoint for content drafts + Git PRs for code + preview/staging + approval + publish. MCP can be the agent-friendly wrapper, but only if its tools are narrow and permissioned.</p>
+    </div>
+  </div>
+
+  <!-- IMPLEMENTATION PLAYBOOK -->
+  <div class="section">
+    <h2>Implementation Playbook</h2>
+
+    <div class="card">
+      <h3>Step 1: Set Up AI Service User</h3>
+      <ul>
+        <li>Create a dedicated WordPress user for the AI agent</li>
+        <li>Assign only required capabilities: <code>edit_posts</code>, <code>upload_files</code></li>
+        <li>Do NOT give <code>administrator</code>, <code>manage_options</code>, or <code>edit_others_posts</code></li>
+        <li>Generate Application Password for API authentication over HTTPS</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Step 2: Configure Draft-Only Writes</h3>
+      <ul>
+        <li>AI creates posts/pages with status <code>draft</code>, <code>pending</code>, or custom <code>ai-draft</code></li>
+        <li>Use <code>wp_insert_post()</code> / REST API <code>POST /wp/v2/posts</code> with <code>status: draft</code></li>
+        <li>Never allow AI to set <code>status: publish</code> directly</li>
+        <li>Store AI prompt/change summary in post meta for audit</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Step 3: Preview &amp; Staging</h3>
+      <ul>
+        <li>Use WordPress native preview: <code>?preview=true</code> on draft posts</li>
+        <li>For code changes: branch → PR → CI/lint/tests → staging environment</li>
+        <li>Generate shareable preview URL for human reviewer</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Step 4: Human Approval Gate</h3>
+      <ul>
+        <li>Editor/admin reviews preview, checks SEO, mobile rendering, content accuracy</li>
+        <li>Approval changes status from <code>pending</code> to <code>publish</code></li>
+        <li>Use custom approval endpoint or WordPress editorial workflow</li>
+        <li>Log approver, timestamp, and any modifications made during review</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Step 5: Audit &amp; Rollback</h3>
+      <ul>
+        <li>WordPress revisions track all content changes with diffs</li>
+        <li>Git history tracks all code changes</li>
+        <li>Automated backups before any batch AI operation</li>
+        <li>Custom audit log: actor, prompt, object ID, diff, timestamp, approval state</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECURITY CHECKLIST -->
+  <div class="section">
+    <h2>Security Checklist</h2>
+    <div class="card">
+      <ul class="checklist">
+        <li>HTTPS enforced for all API communication</li>
+        <li>Application Passwords (not admin password) for AI authentication</li>
+        <li>Dedicated AI user with minimal capabilities — never administrator</li>
+        <li><code>permission_callback</code> on all custom REST endpoints</li>
+        <li><code>current_user_can()</code> checks before any mutation</li>
+        <li>Input validation and sanitization on all AI-submitted content</li>
+        <li>Output escaping when rendering AI-generated content</li>
+        <li>Nonces for any browser/cookie-authenticated requests</li>
+        <li>Rate limiting on AI endpoints to prevent abuse</li>
+        <li>Draft/pending status only — AI cannot set <code>publish</code></li>
+        <li>Audit log for every AI action with full context</li>
+        <li>Automated backups before batch AI operations</li>
+        <li>No direct database writes — use WordPress APIs only</li>
+        <li>No <code>update_option</code>, <code>install_plugin</code>, or <code>edit_theme_file</code> exposed to AI</li>
+        <li>Staging/preview verification before any production publish</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DECISION TREE -->
+  <div class="section">
+    <h2>Decision Tree</h2>
+    <div class="card decision">
+      <p><strong>What is the AI changing?</strong></p>
+      <p style="margin-left:20px;">
+        <code>Content (posts/pages)</code> → REST API draft + preview + approval → publish<br>
+        <code>Theme/plugin code</code> → Git branch + PR + CI + staging → human merge → deploy<br>
+        <code>Site settings/options</code> → Custom proposal endpoint + review → admin approval<br>
+        <code>Media/uploads</code> → REST API media endpoint + review → publish with content
+      </p>
+      <p style="margin-top:16px;"><strong>What interface does the AI agent use?</strong></p>
+      <p style="margin-left:20px;">
+        <code>Direct API calls</code> → REST API with Application Password<br>
+        <code>Agent framework (Claude, GPT, etc.)</code> → MCP adapter wrapping narrow REST tools<br>
+        <code>CI/CD pipeline</code> → WP-CLI in deployment scripts, staging first
+      </p>
+      <p style="margin-top:16px;"><strong>How many WordPress sites?</strong></p>
+      <p style="margin-left:20px;">
+        <code>1–5 sites</code> → Per-site Application Passwords + custom proposal plugin<br>
+        <code>10+ sites</code> → Centralized gateway service + per-site auth + fleet dashboard<br>
+        <code>WordPress.com/VIP</code> → Use platform APIs + GitHub PR flow + VIP audit logs
+      </p>
+    </div>
+  </div>
+
+  <!-- SOURCES -->
+  <div class="section sources">
+    <h2>Sources</h2>
+    <div class="card">
+      <h3 style="font-size:14px;color:var(--text-muted);margin-bottom:8px;">WordPress Official</h3>
+      <ul>
+        <li><a href="https://developer.wordpress.org/rest-api/" target="_blank">REST API Handbook</a></li>
+        <li><a href="https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/" target="_blank">REST API Authentication</a></li>
+        <li><a href="https://make.wordpress.org/core/2020/11/05/application-passwords-integration-guide/" target="_blank">Application Passwords Guide</a></li>
+        <li><a href="https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/" target="_blank">Custom REST Endpoints &amp; permission_callback</a></li>
+        <li><a href="https://developer.wordpress.org/apis/security/nonces/" target="_blank">Nonces</a></li>
+        <li><a href="https://developer.wordpress.org/apis/security/data-validation/" target="_blank">Data Validation</a></li>
+        <li><a href="https://developer.wordpress.org/apis/security/sanitizing/" target="_blank">Sanitizing</a></li>
+        <li><a href="https://developer.wordpress.org/apis/security/escaping/" target="_blank">Escaping</a></li>
+        <li><a href="https://developer.wordpress.org/apis/security/user-roles-and-capabilities/" target="_blank">Roles &amp; Capabilities</a></li>
+        <li><a href="https://wordpress.org/documentation/article/revisions/" target="_blank">Revisions</a></li>
+        <li><a href="https://wordpress.org/documentation/article/wordpress-backups/" target="_blank">Backups</a></li>
+        <li><a href="https://developer.wordpress.org/reference/classes/wpdb/" target="_blank">$wpdb Reference</a></li>
+      </ul>
+      <h3 style="font-size:14px;color:var(--text-muted);margin-bottom:8px;margin-top:16px;">WP-CLI</h3>
+      <ul>
+        <li><a href="https://developer.wordpress.org/cli/commands/" target="_blank">WP-CLI Commands</a></li>
+        <li><a href="https://make.wordpress.org/cli/handbook/guides/running-commands-remotely/" target="_blank">WP-CLI Remote SSH</a></li>
+      </ul>
+      <h3 style="font-size:14px;color:var(--text-muted);margin-bottom:8px;margin-top:16px;">WPGraphQL</h3>
+      <ul>
+        <li><a href="https://www.wpgraphql.com/docs/security" target="_blank">WPGraphQL Security</a></li>
+        <li><a href="https://www.wpgraphql.com/docs/authentication-and-authorization" target="_blank">WPGraphQL Auth</a></li>
+      </ul>
+      <h3 style="font-size:14px;color:var(--text-muted);margin-bottom:8px;margin-top:16px;">WordPress MCP / AI</h3>
+      <ul>
+        <li><a href="https://github.com/WordPress/mcp-adapter" target="_blank">WordPress MCP Adapter (GitHub)</a></li>
+        <li><a href="https://make.wordpress.org/ai/2025/07/17/mcp-adapter/" target="_blank">MCP Adapter Announcement</a></li>
+        <li><a href="https://developer.wordpress.com/docs/mcp/" target="_blank">WordPress.com MCP Docs</a></li>
+      </ul>
+      <h3 style="font-size:14px;color:var(--text-muted);margin-bottom:8px;margin-top:16px;">WordPress VIP</h3>
+      <ul>
+        <li><a href="https://docs.wpvip.com/guidebooks/developer-best-practices/github-pull-request-flow/" target="_blank">VIP GitHub PR Flow</a></li>
+        <li><a href="https://docs.wpvip.com/logs/audit-log/" target="_blank">VIP Audit Logs</a></li>
+      </ul>
+      <h3 style="font-size:14px;color:var(--text-muted);margin-bottom:8px;margin-top:16px;">Original Thread</h3>
+      <ul>
+        <li><a href="https://x.com/katiekeithbarn2/status/2054181343387410572" target="_blank">Katie Keith's X post (replies require login)</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Prepared for Siddatwork · May 2026 · AI Change Gateway for WordPress Research Brief
+</footer>
+
+</body>
+</html>
